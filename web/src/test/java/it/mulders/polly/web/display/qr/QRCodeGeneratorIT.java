@@ -31,14 +31,11 @@ class QRCodeGeneratorIT implements WithAssertions {
 
         try {
             // generate QR Code in SVG format
-            var svg =
-                    """
+            var svg = """
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="%s" stroke="none" class="qr-code">
                     <path d="%s" />
                 </svg>
-            """
-                            .formatted(
-                                    QRCodeGenerator.QR_CODE_DIMENSION_VIEWBOX, generator.generateQRCodeSvgPath(input));
+            """.formatted(QRCodeGenerator.QR_CODE_DIMENSION_VIEWBOX, generator.generateQRCodeSvgPath(input));
 
             // convert to bitmap
             var buffer = new ByteArrayOutputStream();
