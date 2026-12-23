@@ -33,6 +33,13 @@ class JpaPollRepositoryIT extends AbstractJpaRepositoryTest<PollRepository, JpaP
     }
 
     @Test
+    void lookup_non_existing_slug_should_succeed() {
+        var result = repository.findBySlug("nope-not-here");
+
+        assertThat(result).isEmpty();
+    }
+
+    @Test
     void retrieving_a_poll_should_include_its_options() {
         var options = new Option[] {new Option(1, "I'm good"), new Option(2, "So-so")};
         preparePoll("What's up?", "test-poll-2", options);
